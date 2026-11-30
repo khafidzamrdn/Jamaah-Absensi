@@ -1613,6 +1613,7 @@ fun PengaturanScreen(
     onToggleTheme: () -> Unit
 ) {
     var showDialog by remember { mutableStateOf(false) }
+    val pendingOps by viewModel.pendingOps.collectAsState()
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -1626,12 +1627,20 @@ fun PengaturanScreen(
                     CardDescription { Text("Absensi Jamaah • KomoUI") }
                 }
                 CardContent {
-                    Text("Versi 4.0 (Pemisahan Putra & Putri)", style = MaterialTheme.komoTypography.body)
+                    Text("Versi 4.1 (Absen Offline + NFC)", style = MaterialTheme.komoTypography.body)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Database: Cloud Realtime Firestore",
+                        "Database: Cloud Firestore + cache lokal perangkat",
                         style = MaterialTheme.komoTypography.body,
                         color = MaterialTheme.styles.mutedForeground
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        if (pendingOps.isEmpty()) "Semua absensi sudah tersinkron."
+                        else "${pendingOps.size} absensi menunggu sinkron otomatis.",
+                        style = MaterialTheme.komoTypography.body,
+                        color = if (pendingOps.isEmpty()) MaterialTheme.styles.primary
+                        else MaterialTheme.styles.accentForeground
                     )
                 }
             }

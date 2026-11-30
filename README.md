@@ -13,6 +13,7 @@ Siapa pun bisa langsung mengunduh APK terbaru tanpa perlu login:
 - Tiga metode absensi: manual, scan QR code, dan **tap kartu RFID/NFC 13,56 MHz**.
 - Pendaftaran UID kartu NFC per jamaah lewat menu **Jamaah → Edit → Daftarkan Kartu Baru**.
 - Pencegahan Absensi Ganda.
+- **Absen offline + sinkron otomatis** — tap tetap tersimpan di HP saat internet mati, lalu dikirim ke Firestore saat koneksi kembali.
 - Dashboard Statistik Harian.
 - Pengaturan (Reset Data).
 

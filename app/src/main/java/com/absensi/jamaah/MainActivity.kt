@@ -115,6 +115,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         nfcAktifState = nfcAdapter?.isEnabled == true
         setNfcEnabled(nfcDidengarkan)
+        viewModel.sinkronkanIfNeeded()
     }
 
     override fun onPause() {

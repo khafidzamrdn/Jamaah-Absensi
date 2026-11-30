@@ -86,6 +86,7 @@ fun AbsensiNfcView(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val jamaahList by viewModel.jamaahList.collectAsState()
+    val pendingOps by viewModel.pendingOps.collectAsState()
     var tanggal by remember {
         mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()))
     }
@@ -130,6 +131,29 @@ fun AbsensiNfcView(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            if (pendingOps.isNotEmpty()) {
+                item {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        CardContent(modifier = Modifier.padding(vertical = 12.dp)) {
+                            Text(
+                                "${pendingOps.size} absensi menunggu sinkron ke Firestore.",
+                                style = MaterialTheme.komoTypography.body,
+                                color = MaterialTheme.styles.accentForeground
+                            )
+                            Text(
+                                "Data aman di HP dan akan terkirim otomatis saat internet kembali.",
+                                style = MaterialTheme.komoTypography.label,
+                                color = MaterialTheme.styles.mutedForeground
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Button(onClick = { viewModel.sinkronkanIfNeeded() }, variant = ButtonVariant.Outline) {
+                                Text("Sinkron Sekarang")
+                            }
+                        }
+                    }
+                }
+            }
+
             item {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     CardContent(modifier = Modifier.padding(vertical = 16.dp)) {
